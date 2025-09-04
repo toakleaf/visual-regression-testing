@@ -1,0 +1,33 @@
+services:
+  vitest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      # Mount source code for development (includes all nested __screenshots__ dirs)
+      - .:/app
+      # Preserve node_modules from container
+      - /app/node_modules
+    environment:
+      - CI=true
+      - NODE_ENV=test
+    # Use init for proper signal handling
+    init: true
+    # Share IPC namespace with host to prevent Chromium memory issues  
+    ipc: host
+    # Security options
+    security_opt:
+      - seccomp:unconfined
+    # For interactive debugging
+    stdin_open: true
+    tty: true
+    # Ports for vitest UI
+    ports:
+      - "51204:51204"
+    command: pnpm test:run
+
+  vitest-ui:
+    extends: vitest
+    ports:
+      - "51204:51204"
+    command: pnpm test:ui --host 0.0.0.0

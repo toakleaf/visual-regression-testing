@@ -1,0 +1,46 @@
+{
+  "name": "visual-regression-testing",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:docker": "./scripts/setup-docker.sh && docker-compose run --rm vitest",
+    "test:docker:ui": "./scripts/setup-docker.sh && docker-compose up vitest-ui",
+    "test:docker:ui:stop": "docker-compose down",
+    "test:docker:build": "./scripts/setup-docker.sh && docker-compose build",
+    "test:docker:update": "./scripts/setup-docker.sh && docker-compose run --rm vitest pnpm test:run -u",
+    "docker:clean": "docker-compose down && docker system prune -f",
+    "docker:setup": "./scripts/setup-docker.sh"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react-swc": "^4.0.0",
+    "@vitest/browser": "^4.0.0-0",
+    "@vitest/ui": "^4.0.0-0",
+    "eslint": "^9.33.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "jsdom": "^26.1.0",
+    "playwright": "^1.55.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.39.1",
+    "vite": "^7.1.2",
+    "vitest": "^4.0.0-0"
+  }
+}
